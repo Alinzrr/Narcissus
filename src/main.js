@@ -1,7 +1,6 @@
 import "./css/style.css";
-import musicUrl from "./audio/unspoken-love.wav";
-
 import { Group } from "three";
+import { initMusic, disposeMusic } from "./js/music.js";
 import { createStage } from "./js/scene.js";
 import { createFlower } from "./js/flower.js";
 import { createParticles } from "./js/particles.js";
@@ -9,11 +8,10 @@ import { lighting } from "./js/lighting.js";
 import { shared } from "./js/materials.js";
 import { Timeline, STAGES } from "./js/animation.js";
 
+initMusic();
+
 const container = document.getElementById("scene");
 const label = document.getElementById("stateLabel");
-
-const audio = document.getElementById("background-music");
-audio.src = musicUrl;
 
 const stage = createStage(container);
 const timeline = new Timeline(STAGES);
@@ -83,11 +81,16 @@ frameId = requestAnimationFrame(tick);
 
 const dispose = () => {
 	cancelAnimationFrame(frameId);
+
+	disposeMusic();
+
 	removeEventListener("pointermove", onMove);
 	removeEventListener("keydown", onKey);
+
 	canvas.removeEventListener("dblclick", onReplay);
 	canvas.removeEventListener("webglcontextlost", onLost);
 	canvas.removeEventListener("webglcontextrestored", onRestored);
+
 	flower.dispose();
 	particles.dispose();
 	stage.dispose();
