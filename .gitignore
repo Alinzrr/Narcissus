@@ -1,0 +1,15 @@
+node_modules/
+dist/
+build/
+src/sass
+
+.env
+.env.*
+!.env.example
+
+.DS_Store
+.vscode/
+.idea/
+
+*.log
+*.temp
