@@ -1,4 +1,6 @@
 import "./css/style.css";
+import musicUrl from "./audio/unspoken-love.wav";
+
 import { Group } from "three";
 import { createStage } from "./js/scene.js";
 import { createFlower } from "./js/flower.js";
@@ -9,6 +11,9 @@ import { Timeline, STAGES } from "./js/animation.js";
 
 const container = document.getElementById("scene");
 const label = document.getElementById("stateLabel");
+
+const audio = document.getElementById("background-music");
+audio.src = musicUrl;
 
 const stage = createStage(container);
 const timeline = new Timeline(STAGES);
