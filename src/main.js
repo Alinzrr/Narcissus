@@ -10,6 +10,9 @@ import { Timeline, STAGES } from "./js/animation.js";
 const container = document.getElementById("scene");
 const label = document.getElementById("stateLabel");
 
+const audio = document.getElementById("background-music");
+audio.src = `${import.meta.env.BASE_URL}assets/unspoken%20love-Du-37knt.wav`;
+
 const stage = createStage(container);
 const timeline = new Timeline(STAGES);
 const flower = createFlower();
